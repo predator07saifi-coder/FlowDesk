@@ -1,89 +1,95 @@
-# FlowDesk — Project Management & Team Collaboration SaaS Frontend
+# FlowDesk — Project Management & Team Collaboration
 
-FlowDesk is a modern, responsive project management and team collaboration frontend built with **Next.js (App Router)**, **React**, **TypeScript**, and **Tailwind CSS**. It uses realistic mock data and client-side persistence via `localStorage` so every feature works interactively without requiring a backend.
+FlowDesk is a responsive project-management and team-collaboration frontend built with Next.js, React, TypeScript, and Tailwind CSS. The current repository is a frontend prototype: its workflows use mock data and browser-side persistence, not a connected production backend.
 
-## Technologies Used
+## Current project status
 
-- **Next.js 14** (App Router)
-- **React 18** & **TypeScript** (strict mode)
-- **Tailwind CSS** with semantic design tokens and dark mode support
-- **Radix UI / shadcn/ui** accessible primitives
-- **Lucide React** icons
-- **Recharts** responsive charts and analytics
-- **@dnd-kit** drag-and-drop Kanban board
-- **React Hook Form** & **Zod** form validation
-- **Zustand** global state management with `localStorage` persistence
-- **date-fns** date formatting and calendar math
+- Interactive frontend for dashboard, projects, tasks, Kanban, calendar, team, analytics, notifications, and settings.
+- Authentication screens are UI flows backed by local simulation.
+- Project and workspace data are stored locally in the browser.
+- No production API, database, email delivery, or real authentication provider is connected yet.
 
-## Getting Started
+## Tech stack
 
-### Prerequisites
+- Next.js 14 (App Router) and React 18
+- TypeScript
+- Tailwind CSS
+- Radix UI / shadcn-style components
+- Zustand for client-side state
+- Recharts for analytics visualizations
+- `@dnd-kit` for Kanban drag-and-drop
+- React Hook Form and Zod for form handling and validation
+- date-fns and Lucide React
 
-- Node.js 18+
-- npm 9+
+## Getting started
 
-### Installation
+### Requirements
+
+- Node.js 18 or newer
+- npm 9 or newer
+
+### Install dependencies
 
 ```bash
 npm install
 ```
 
-### Development Commands
+### Run locally
 
 ```bash
-npm run dev        # Start local development server
-npm run typecheck  # Run TypeScript type checking
-npm run lint       # Run ESLint
-npm run build      # Create production build
-npm run start      # Start production server
+npm run dev
 ```
 
-## Project Structure
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run typecheck` | Run TypeScript without emitting files |
+| `npm run lint` | Run the configured Next.js lint command |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server |
+
+## Main features
+
+- **Dashboard:** KPI cards, productivity charts, project progress, task overview, and recent activity.
+- **Projects:** Create, edit, delete, search, filter, sort, and switch between grid and list views.
+- **Project workspace:** Overview, Kanban, list, and activity views.
+- **Tasks:** Task CRUD, priorities and statuses, filtering, and drag-and-drop Kanban columns.
+- **Calendar:** Monthly, weekly, and daily views for deadlines and events.
+- **Team:** Member directory, role changes, mock invitations, and member management.
+- **Analytics:** Date-range filters and project/task visualizations.
+- **Notifications:** Read/unread filtering and notification management.
+- **Settings:** Profile, workspace, appearance, notification preferences, and simulated security settings.
+- **Authentication UI:** Sign-in, sign-up, forgot-password, and reset-password screens.
+
+## Project structure
 
 ```text
 src/
-├── app/
-│   ├── (auth)/              # Sign in, sign up, forgot/reset password
-│   └── (dashboard)/         # Main app shell and feature routes
-│       ├── dashboard/       # Overview dashboard & KPIs
-│       ├── projects/        # Projects grid/list & project detail workspace
-│       ├── tasks/           # My Tasks list & Kanban board
-│       ├── calendar/        # Monthly, weekly, and daily calendar
-│       ├── team/            # Team directory, roles & mock invitations
-│       ├── analytics/       # Reports & Recharts visualizations
-│       ├── notifications/   # Notification center
-│       └── settings/        # Profile, workspace, appearance, notifications, security
-├── components/
-│   ├── dashboard/           # ActivityTimeline
-│   ├── layout/              # AppSidebar, TopNavbar, WorkspaceSwitcher, DashboardShell
-│   ├── projects/            # ProjectCard, ProjectProgress, CreateProjectModal
-│   ├── shared/              # StatCard, ChartCard, StatusBadge, UserAvatar, etc.
-│   ├── tasks/               # TaskCard, TaskTable, KanbanColumn, KanbanBoard, CreateTaskModal
-│   ├── team/                # InviteMemberModal
-│   └── ui/                  # Reusable shadcn/ui primitives
-├── data/                    # Realistic mock seed data
-├── hooks/                   # Custom React hooks
-├── lib/                     # Utilities & Zod validation schemas
-├── services/                # API service layer ready for backend integration
-├── store/                   # Zustand store with localStorage persistence
-└── types/                   # Centralized TypeScript types
+├── app/          # App Router pages and route layouts
+├── components/   # Layout, feature, shared, and UI components
+├── data/         # Mock seed data
+├── hooks/        # Custom React hooks
+├── lib/          # Utilities and validation
+├── services/     # Frontend service/API layer
+├── store/        # Client-side Zustand state
+└── types/        # Shared TypeScript types
 ```
 
-## Implemented Features
+## Important limitations
 
-- **Overview Dashboard**: KPI summary cards, weekly productivity chart, project progress bars, task overview, and recent activity timeline.
-- **Projects Management**: Create, edit, and delete projects with confirmation, search/filter/sort, and grid/list view toggle.
-- **Project Details Workspace**: Tabs for Overview, interactive Kanban Board, List table, and Activity timeline.
-- **Task Management & Kanban Board**: Drag-and-drop task cards between columns (`To Do`, `In Progress`, `In Review`, `Completed`), quick move menu, full CRUD, priority/status filters, and automatic project progress updates.
-- **Calendar**: Monthly, weekly, and daily views with task deadlines, project deadlines, team events, and click-to-add tasks.
-- **Team Management**: Member directory, search, member detail dialog, role changes, mock invitations, and member removal with confirmation.
-- **Reports & Analytics**: Date-range filter (`7 days`, `30 days`, `Quarter`), KPI summary cards, trend line chart, project progress bar chart, status donut chart, and priority distribution chart.
-- **Notifications Center**: All/unread filters, mark as read, mark all as read, and delete notifications.
-- **Settings**: Profile, workspace, appearance (light/dark/system theme), notification preferences, and mock security/session management.
-- **Authentication UI**: Sign in, sign up, forgot password, and reset password with validation and show/hide password toggles.
+- This repository currently contains a frontend prototype, not a complete SaaS backend.
+- Authentication is simulated; do not use it to protect real user data.
+- Data persistence is browser-local and is not shared across users or devices.
+- Before production use, connect a real authentication system and backend/database, enforce authorization on the server, and add appropriate tests and deployment configuration.
 
-## Current Limitations
+## Environment variables and secrets
 
-- **Frontend only**: There is no real backend, database, or email service connected.
-- **Mock authentication**: Sign-in, sign-up, and password reset screens simulate auth locally; passwords are never transmitted or stored in `localStorage`.
-- **Local persistence**: Workspace data changes persist in the browser via `localStorage` and can be reset by clearing site storage.
+Never commit API keys, access tokens, passwords, or private environment files. Keep local secrets in ignored `.env*` files and provide only safe placeholder values in a committed `.env.example` file when needed.
+
+## Contributing
+
+Changes should be made on a feature branch and reviewed before merging into `main`. Keep generated folders such as `node_modules` and `.next` out of commits.
